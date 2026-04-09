@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}The Storefront{% endblock %}
+{% block content %}
+<section class="hero-panel p-4 p-md-5 mb-5">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+            <div class="eyebrow">Front Stage</div>
+            <h1 class="display-5 mb-3">A sleek storefront for fast browsing and simple ordering.</h1>
+            <p class="lead text-secondary mb-0">
+                Explore featured products, pick your favorite, and place an order in a few clicks.
+            </p>
+        </div>
+        <div class="col-lg-5">
+            <div class="highlight-card">
+                <div class="small text-uppercase text-secondary mb-2">Customer Checkout</div>
+                <form method="post" action="{{ url_for('place_order') }}" class="row g-3">
+                    <div class="col-12">
+                        <label class="form-label">Customer Name</label>
+                        <input class="form-control" type="text" name="customer_name" required>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Customer Email</label>
+                        <input class="form-control" type="email" name="customer_email" required>
+                    </div>
+                    <div class="col-md-8">
+                        <label class="form-label">Ordered Product</label>
+                        <select class="form-select" name="product_id" required>
+                            <option value="">Choose a product</option>
+                            {% for product in products %}
+                                <option value="{{ product.id }}">{{ product.name }} - ${{ '%.2f'|format(product.price) }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Quantity</label>
+                        <input class="form-control" type="number" name="quantity" min="1" value="1" required>
+                    </div>
+                    <div class="col-12">
+                        <button class="btn btn-teal w-100" type="submit">Place Your Order</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <div class="eyebrow">Featured Products</div>
+            <h2 class="h3 mb-0">Browse the catalog</h2>
+        </div>
+    </div>
+    <div class="row g-4">
+        {% for product in products %}
+            <div class="col-md-6 col-xl-4">
+                <article class="product-card h-100">
+                    <div class="product-badge">{{ product.category }}</div>
+                    <h3 class="h5 mt-3">{{ product.name }}</h3>
+                    <p class="price-tag mb-2">${{ '%.2f'|format(product.price) }}</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="stock-pill">{{ product.stock_status }}</span>
+                        <span class="text-secondary small">Product #{{ product.id }}</span>
+                    </div>
+                </article>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

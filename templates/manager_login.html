@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Manager Login{% endblock %}
+{% block content %}
+<section class="row justify-content-center">
+    <div class="col-lg-5">
+        <div class="hero-panel p-4 p-md-5">
+            <div class="eyebrow">Backstage Gate</div>
+            <h1 class="h2 mb-3">Store Manager Login</h1>
+            <p class="text-secondary">Enter the manager password to access products and orders.</p>
+            <form method="post" class="row g-3">
+                <div class="col-12">
+                    <label class="form-label">Password</label>
+                    <input class="form-control" type="password" name="password" required>
+                </div>
+                <div class="col-12">
+                    <button class="btn btn-teal w-100" type="submit">Enter Manager Panel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
