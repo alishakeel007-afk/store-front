@@ -1,0 +1,18 @@
+services:
+  storefront:
+    image: ${IMAGE_NAME:-storefront}:${IMAGE_TAG:-latest}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-80}:8000"
+    environment:
+      SECRET_KEY: ${SECRET_KEY:-change-this-to-a-long-random-value}
+      MANAGER_PASSWORD: ${MANAGER_PASSWORD:-stock_master_2026}
+      DATABASE_PATH: /data/storefront.db
+    volumes:
+      - storefront_data:/data
+
+volumes:
+  storefront_data:

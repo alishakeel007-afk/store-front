@@ -18,8 +18,8 @@ from flask import (
 
 
 BASE_DIR = Path(__file__).resolve().parent
-DATABASE = BASE_DIR / "storefront.db"
-MANAGER_PASSWORD = "stock_master_2026"
+DATABASE = Path(os.environ.get("DATABASE_PATH", str(BASE_DIR / "storefront.db")))
+MANAGER_PASSWORD = os.environ.get("MANAGER_PASSWORD", "stock_master_2026")
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-secret-change-me")
