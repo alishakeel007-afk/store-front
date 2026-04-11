@@ -4,9 +4,9 @@ pipeline {
     environment {
         IMAGE_NAME = 'storefront'
         IMAGE_TAG = "${BUILD_NUMBER}"
-        APP_PORT = '80'
-        SECRET_KEY = credentials('storefront-secret-key')
-        MANAGER_PASSWORD = credentials('storefront-manager-password')
+        APP_PORT = '8081'
+        SECRET_KEY = 'my-super-secret-key'
+        MANAGER_PASSWORD = 'admin123'
     }
 
     stages {
@@ -19,8 +19,8 @@ pipeline {
         stage('Build and Deploy') {
             steps {
                 sh '''
-                    docker-compose down || true
-                    docker-compose up -d --build
+                docker compose down || true
+                docker compose up -d --build
                 '''
             }
         }
@@ -28,8 +28,8 @@ pipeline {
         stage('Verify') {
             steps {
                 sh '''
-                    docker-compose ps
-                    docker-compose logs --tail=50
+                docker compose ps
+                docker compose logs --tail=50
                 '''
             }
         }
