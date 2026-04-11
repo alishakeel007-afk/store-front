@@ -19,8 +19,8 @@ pipeline {
         stage('Build and Deploy') {
             steps {
                 sh '''
-                docker compose down || true
-                docker compose up -d --build
+                /usr/bin/docker compose down || true
+                /usr/bin/docker compose up -d --build
                 '''
             }
         }
@@ -28,8 +28,8 @@ pipeline {
         stage('Verify') {
             steps {
                 sh '''
-                docker compose ps
-                docker compose logs --tail=50
+                /usr/bin/docker compose ps
+                /usr/bin/docker compose logs --tail=50
                 '''
             }
         }
