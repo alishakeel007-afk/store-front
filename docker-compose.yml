@@ -1,12 +1,22 @@
 services:
-  web:
-    build: .
-    container_name: storefront_part2_web
-    ports:
-      - "${APP_PORT}:8000"
-    environment:
-      SECRET_KEY: ${SECRET_KEY}
-      MANAGER_PASSWORD: ${MANAGER_PASSWORD}
-    volumes:
-      - .:/app
+  storefront_part2:
+    image: python:3.11-slim
+    container_name: storefront_part2
+    working_dir: /app
     restart: unless-stopped
+    ports:
+      - "8081:8000"
+    environment:
+      SECRET_KEY: ${SECRET_KEY:-my-super-secret-key}
+      MANAGER_PASSWORD: ${MANAGER_PASSWORD:-admin123}
+      DATABASE_PATH: /data/storefront.db
+      PORT: 8000
+    volumes:
+      - ./:/app
+      - storefront_part2_data:/data
+    command: >
+      sh -c "pip install --no-cache-dir -r requirements.txt gunicorn &&
+             gunicorn --bind 0.0.0.0:8000 app:app"
+
+volumes:
+  storefront_part2_data:

@@ -2,9 +2,6 @@ pipeline {
     agent any
 
     environment {
-        IMAGE_NAME = 'storefront'
-        IMAGE_TAG = "${BUILD_NUMBER}"
-        APP_PORT = '8081'
         SECRET_KEY = 'my-super-secret-key'
         MANAGER_PASSWORD = 'admin123'
     }
@@ -20,7 +17,7 @@ pipeline {
             steps {
                 sh '''
                 /usr/bin/docker compose down || true
-                /usr/bin/docker compose up -d --build
+                /usr/bin/docker compose up -d
                 '''
             }
         }
@@ -40,7 +37,7 @@ pipeline {
             echo 'Deployment completed successfully.'
         }
         failure {
-            echo 'Deployment failed. Check the compose logs above.'
+            echo 'Deployment failed. Check logs.'
         }
     }
 }
